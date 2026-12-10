@@ -1,9 +1,8 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <meta name="theme-color" content="#100b05">
 <title>LENTE | Video Archive</title>
 
@@ -19,21 +18,20 @@
 }
 
 html,body{
-    min-height:100%;
+    width:100%;
+    height:100%;
+    height:100dvh;
+    overflow:hidden;
     font-family:'Cormorant Garamond',serif;
     background:#100b05;
     color:#fff;
 }
 
-body{
-    min-height:100vh;
-}
-
 .archive-page{
     position:relative;
     width:100%;
-    min-height:100vh;
-    min-height:100dvh;
+    height:100vh;
+    height:100dvh;
     overflow:hidden;
     background:
         linear-gradient(rgba(0,0,0,.48),rgba(0,0,0,.58)),
@@ -97,13 +95,14 @@ body{
 
 .archive-content{
     width:100%;
-    min-height:100vh;
-    min-height:100dvh;
-    padding:105px 7% 45px;
+    height:100%;
+    padding:clamp(80px,13vh,105px) 7% clamp(15px,4vh,40px);
     display:flex;
     flex-direction:column;
     align-items:center;
+    justify-content:center;
     text-align:center;
+    overflow:hidden;
 }
 
 .coverage{
@@ -116,14 +115,14 @@ body{
 
 .archive-title{
     font-family:'Cinzel',serif;
-    font-size:clamp(30px,3.5vw,43px);
+    font-size:clamp(28px,3.5vw,43px);
     font-weight:700;
     color:#f4bd34;
     line-height:1.15;
 }
 
 .archive-subtitle{
-    font-size:clamp(15px,1.5vw,19px);
+    font-size:clamp(14px,1.5vw,19px);
     font-weight:700;
     line-height:1.3;
     margin-top:5px;
@@ -135,13 +134,13 @@ body{
     max-width:730px;
     display:grid;
     grid-template-columns:repeat(2,minmax(0,1fr));
-    gap:clamp(20px,4vw,48px);
-    margin-top:clamp(45px,8vh,75px);
+    gap:clamp(15px,4vw,48px);
+    margin-top:clamp(20px,6vh,65px);
 }
 
 .event-card{
     position:relative;
-    min-height:210px;
+    min-height:clamp(130px,24vh,210px);
     border:1px solid rgba(238,189,55,.12);
     border-radius:30px;
     overflow:hidden;
@@ -201,8 +200,8 @@ body{
     align-items:center;
     justify-content:center;
     width:145px;
-    min-height:65px;
-    margin-top:clamp(35px,7vh,55px);
+    min-height:60px;
+    margin-top:clamp(18px,5vh,50px);
     padding:8px 15px;
     border-radius:25px;
     background:rgba(155,102,0,.65);
@@ -229,11 +228,6 @@ body{
 
 @media(max-width:768px){
 
-    .archive-page{
-        min-height:100vh;
-        min-height:100dvh;
-    }
-
     .navbar{
         top:18px;
         left:5%;
@@ -241,7 +235,7 @@ body{
     }
 
     .top-logo{
-        width:110px;
+        width:100px;
     }
 
     .menu-toggle{
@@ -272,27 +266,25 @@ body{
     }
 
     .archive-content{
-        min-height:100vh;
-        min-height:100dvh;
-        padding:105px 6% 35px;
+        padding:clamp(80px,13vh,105px) 6% clamp(15px,3vh,35px);
     }
 
     .archive-title{
-        font-size:clamp(27px,7vw,38px);
+        font-size:clamp(26px,7vw,38px);
     }
 
     .archive-subtitle{
-        font-size:16px;
+        font-size:15px;
         max-width:500px;
     }
 
     .event-grid{
         gap:15px;
-        margin-top:45px;
+        margin-top:clamp(18px,5vh,45px);
     }
 
     .event-card{
-        min-height:190px;
+        min-height:clamp(120px,20vh,190px);
         border-radius:20px;
         padding:12px;
     }
@@ -308,41 +300,33 @@ body{
     .video-link{
         font-size:11px;
     }
-
-    .view-all{
-        margin-top:35px;
-    }
 }
 
 @media(max-width:480px){
-
-    .archive-content{
-        padding-top:105px;
-    }
 
     .coverage{
         font-size:12px;
     }
 
     .archive-title{
-        font-size:27px;
+        font-size:26px;
     }
 
     .archive-subtitle{
-        font-size:15px;
+        font-size:14px;
     }
 
     .event-grid{
         grid-template-columns:1fr;
         width:100%;
         max-width:320px;
-        gap:15px;
-        margin-top:35px;
+        gap:12px;
+        margin-top:clamp(15px,3vh,30px);
     }
 
     .event-card{
-        min-height:155px;
-        padding:14px;
+        min-height:clamp(95px,16vh,140px);
+        padding:12px;
     }
 
     .event-name{
@@ -350,11 +334,44 @@ body{
     }
 
     .event-date{
-        font-size:15px;
+        font-size:14px;
     }
 
     .view-all{
-        margin-top:28px;
+        width:130px;
+        min-height:52px;
+        margin-top:clamp(14px,3vh,25px);
+        font-size:12px;
+    }
+
+    .view-all span{
+        font-size:16px;
+    }
+}
+
+@media(max-height:560px){
+
+    .archive-content{
+        padding-top:70px;
+        padding-bottom:10px;
+    }
+
+    .archive-subtitle{
+        display:none;
+    }
+
+    .event-grid{
+        margin-top:12px;
+        gap:12px;
+    }
+
+    .event-card{
+        min-height:95px;
+    }
+
+    .view-all{
+        margin-top:12px;
+        min-height:46px;
     }
 }
 </style>
@@ -364,7 +381,6 @@ body{
 
 <div class="archive-page">
 
-    
     <nav class="navbar">
 
         <a href="index.html?fromNav=1" aria-label="Back to Home">
@@ -387,7 +403,6 @@ body{
 
     </nav>
 
-    
     <main class="archive-content">
 
         <p class="coverage">OUR COVERAGE</p>
@@ -399,7 +414,6 @@ body{
             Take a look at some of the events we've captured.
         </p>
 
-        
         <section class="event-grid">
 
             <article class="event-card">
