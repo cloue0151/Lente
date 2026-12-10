@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b05">
+<title>LENTE | Featured Events</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500;1,700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    height:100%;
+    overflow:hidden;
+}
+
+body{
+    font-family:'Cormorant Garamond',serif;
+    color:#fff;
+    background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.74)),url('bg.png') center/cover no-repeat #100b05;
+}
+
+.navbar{
+    position:fixed;
+    top:3%;
+    left:4%;
+    width:92%;
+    height:58px;
+    z-index:50;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.top-logo{
+    width:145px;
+    height:auto;
+    object-fit:contain;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:clamp(16px,2.2vw,30px);
+    padding:12px 25px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:40px;
+    background:rgba(0,0,0,.42);
+    backdrop-filter:blur(8px);
+}
+
+.nav-links a{
+    color:#fff;
+    text-decoration:none;
+    font-size:clamp(15px,1.7vw,19px);
+    white-space:nowrap;
+    transition:color .3s;
+    padding-bottom:2px;
+    border-bottom:1px solid transparent;
+}
+
+.nav-links a:hover{color:#eebd37}
+
+.nav-links a.active{
+    color:#eebd37;
+    border-bottom-color:#eebd37;
+}
+
+.nav-links a:focus-visible,
+.view-photos:focus-visible,
+.all-events a:focus-visible,
+.menu-toggle:focus-visible{
+    outline:2px solid #eebd37;
+    outline-offset:4px;
+}
+
+.menu-toggle{
+    display:none;
+    background:rgba(0,0,0,.4);
+    border:1px solid rgba(238,189,55,.6);
+    border-radius:8px;
+    color:#f5c84d;
+    font-size:25px;
+    width:43px;
+    height:40px;
+    cursor:pointer;
+}
+
+.events-section{
+    position:fixed;
+    inset:0;
+    padding:98px 8% 64px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    overflow:hidden;
+}
+
+.events-header{
+    width:100%;
+    text-align:center;
+    flex-shrink:0;
+    margin-bottom:14px;
+}
+
+.eyebrow{
+    font-family:'Cinzel',serif;
+    color:#f4bd34;
+    font-size:clamp(11px,1.2vw,14px);
+    font-weight:700;
+    letter-spacing:3px;
+    margin-bottom:4px;
+}
+
+.events-header h1{
+    font-family:'Cinzel',serif;
+    color:#f4bd34;
+    font-size:clamp(25px,3vw,38px);
+    font-weight:700;
+    line-height:1.15;
+    margin-bottom:4px;
+}
+
+.events-header p{
+    color:#fff;
+    font-size:clamp(14px,1.45vw,18px);
+    font-weight:600;
+    line-height:1.3;
+}
+
+.events-grid{
+    width:100%;
+    max-width:1100px;
+    flex:1;
+    min-height:0;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    grid-template-rows:repeat(2,minmax(0,1fr));
+    gap:12px 18px;
+}
+
+.event-card{
+    position:relative;
+    min-width:0;
+    min-height:0;
+    overflow:hidden;
+    border-radius:22px;
+    background:rgba(0,0,0,.72);
+    border:1px solid rgba(238,189,55,.15);
+    transition:.3s;
+}
+
+.event-card:hover{
+    border-color:rgba(238,189,55,.65);
+    transform:translateY(-3px);
+}
+
+.event-card img{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    opacity:.48;
+    transition:.4s;
+}
+
+.event-card:hover img{
+    opacity:.65;
+    transform:scale(1.04);
+}
+
+.event-overlay{
+    position:absolute;
+    inset:0;
+    background:linear-gradient(to top,rgba(0,0,0,.95) 0%,rgba(0,0,0,.58) 60%,rgba(0,0,0,.12) 100%);
+}
+
+.event-info{
+    position:absolute;
+    inset:auto 16px 12px;
+    z-index:2;
+}
+
+.event-date{
+    color:#fff;
+    font-size:clamp(12px,1.2vw,15px);
+    font-style:italic;
+    font-weight:700;
+    margin-bottom:3px;
+}
+
+.event-info h2{
+    color:#fff;
+    font-size:clamp(16px,1.6vw,21px);
+    font-style:italic;
+    font-weight:700;
+    margin-bottom:4px;
+}
+
+.event-info p{
+    color:#eee;
+    font-size:clamp(12px,1.1vw,15px);
+    font-weight:500;
+    line-height:1.3;
+    margin-bottom:8px;
+}
+
+.view-photos{
+    display:inline-block;
+    color:#f4bd34;
+    font-family:'Cinzel',serif;
+    font-size:clamp(10px,1vw,12px);
+    font-weight:700;
+    text-decoration:none;
+    letter-spacing:.5px;
+    transition:.3s;
+}
+
+.view-photos:hover{color:#fff}
+
+.all-events{
+    position:fixed;
+    bottom:14px;
+    left:50%;
+    transform:translateX(-50%);
+    z-index:5;
+}
+
+.all-events a{
+    display:inline-block;
+    padding:9px 24px;
+    border-radius:40px;
+    background:rgba(155,102,0,.75);
+    border:1px solid rgba(238,189,55,.3);
+    color:#fff;
+    font-family:'Cinzel',serif;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:1px;
+    text-decoration:none;
+    white-space:nowrap;
+    transition:.3s ease;
+}
+
+.all-events a:hover{
+    background:#b78012;
+    box-shadow:0 0 25px rgba(238,189,55,.3);
+}
+
+.bottom-logo{
+    position:fixed;
+    bottom:10px;
+    left:18px;
+    width:110px;
+    height:auto;
+    object-fit:contain;
+    z-index:5;
+}
+
+@media (max-width:1100px){
+    .bottom-logo{display:none}
+}
+
+@media (max-height:650px) and (min-width:769px){
+    .events-section{padding-top:84px;padding-bottom:54px}
+    .events-header{margin-bottom:8px}
+    .events-header h1{font-size:25px}
+    .events-grid{gap:8px 12px}
+    .event-info{inset:auto 12px 8px}
+    .event-info p{margin-bottom:5px;line-height:1.2}
+    .event-info h2{margin-bottom:3px}
+    .all-events{bottom:8px}
+    .all-events a{padding:6px 18px}
+}
+
+@media (max-width:768px){
+    .navbar{top:2%;height:50px}
+    .top-logo{width:115px}
+    .menu-toggle{display:block}
+
+    .nav-links{
+        position:absolute;
+        top:55px;
+        right:0;
+        width:min(240px,85vw);
+        padding:22px 18px;
+        display:none;
+        flex-direction:column;
+        align-items:center;
+        gap:17px;
+        background:rgba(10,8,5,.97);
+        border:1px solid rgba(238,189,55,.4);
+        border-radius:15px;
+        backdrop-filter:blur(12px);
+    }
+
+    .nav-links.open{display:flex}
+    .nav-links a{font-size:18px}
+
+    .events-section{padding:82px 4% 56px}
+    .events-header{margin-bottom:9px}
+    .events-header h1{font-size:clamp(21px,5.5vw,28px)}
+    .events-header p{font-size:13px;line-height:1.25}
+    .eyebrow{font-size:10px;letter-spacing:2px}
+    .events-grid{gap:8px}
+    .event-card{border-radius:14px}
+    .event-info{inset:auto 9px 8px}
+    .event-date{font-size:11px;margin-bottom:2px}
+    .event-info h2{font-size:clamp(13px,3.6vw,17px);margin-bottom:3px}
+    .event-info p{font-size:clamp(11px,2.8vw,13px);line-height:1.15;margin-bottom:4px}
+    .view-photos{font-size:9px}
+    .all-events{bottom:10px}
+    .all-events a{padding:8px 18px;font-size:11px}
+}
+
+@media (max-width:768px) and (max-height:640px){
+    .events-section{padding-top:70px;padding-bottom:50px}
+    .events-header p{display:none}
+    .event-info p{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+    *,*::before,*::after{transition-duration:.01ms!important}
+}
+</style>
+</head>
+
+<body>
+
+<nav class="navbar" id="navbar">
+    <a href="home.html?fromNav=1" aria-label="Back to home">
+        <img src="l2.png" alt="LENTE Logo" class="top-logo">
+    </a>
+
+    <div class="nav-links" id="navLinks">
+        <a href="home.html?fromNav=1">Home</a>
+        <a href="about.html">About Us</a>
+        <a href="events.html" class="active">Featured Events</a>
+        <a href="archive.html">Video Archive</a>
+        <a href="team.html">Our Team</a>
+        <a href="contact.html">Contact</a>
+    </div>
+
+    <button class="menu-toggle" id="menuToggle"
+        aria-label="Toggle navigation"
+        aria-expanded="false"
+        aria-controls="navLinks">☰</button>
+</nav>
+
+<main class="events-section">
+
+    <header class="events-header">
+        <div class="eyebrow">OUR COVERAGE</div>
+        <h1>FEATURED EVENTS</h1>
+        <p>Moments that made memories. Stories worth remembering. Take a look at some of the events we've captured.</p>
+    </header>
+
+    <div class="events-grid">
+
+        <article class="event-card">
+            <img src="images/christmas-lighting.jpg" alt="Christmas Lighting event" onerror="this.remove()">
+            <div class="event-overlay"></div>
+            <div class="event-info">
+                <div class="event-date">NOVEMBER 2026</div>
+                <h2>Christmas Lighting</h2>
+                <p>A celebration filled with lights, music, fireworks, and the spirit of Christmas.</p>
+                <a href="christmas-lighting.html" class="view-photos">VIEW PHOTOS →</a>
+            </div>
+        </article>
+
+        <article class="event-card">
+            <img src="images/teachers-day.jpg" alt="Teacher's Day event" onerror="this.remove()">
+            <div class="event-overlay"></div>
+            <div class="event-info">
+                <div class="event-date">SEPTEMBER 2026</div>
+                <h2>Teacher's Day</h2>
+                <p>Celebrating the dedication, passion, and inspiration of our beloved teachers.</p>
+                <a href="teachers-day.html" class="view-photos">VIEW PHOTOS →</a>
+            </div>
+        </article>
+
+        <article class="event-card">
+            <img src="images/buwan-ng-wika.jpg" alt="Buwan ng Wika event" onerror="this.remove()">
+            <div class="event-overlay"></div>
+            <div class="event-info">
+                <div class="event-date">AUGUST 2026</div>
+                <h2>Buwan ng Wika</h2>
+                <p>Celebrating Filipino language, culture, and the beauty of our traditions.</p>
+                <a href="buwan-ng-wika.html" class="view-photos">VIEW PHOTOS →</a>
+            </div>
+        </article>
+
+        <article class="event-card">
+            <img src="images/first-day-high.jpg" alt="First Day High event" onerror="this.remove()">
+            <div class="event-overlay"></div>
+            <div class="event-info">
+                <div class="event-date">JULY 2026</div>
+                <h2>First Day High</h2>
+                <p>A new school year filled with excitement, new beginnings, and unforgettable memories.</p>
+                <a href="first-day-high.html" class="view-photos">VIEW PHOTOS →</a>
+            </div>
+        </article>
+
+    </div>
+
+</main>
+
+<div class="all-events">
+    <a href="all-events.html">VIEW ALL EVENTS →</a>
+</div>
+
+<img src="l2.png" alt="" class="bottom-logo">
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+function setMenu(open){
+    navLinks.classList.toggle("open",open);
+    menuToggle.setAttribute("aria-expanded",String(open));
+    menuToggle.innerHTML = open ? "✕" : "☰";
+}
+
+menuToggle.addEventListener("click",function(){
+    setMenu(!navLinks.classList.contains("open"));
+});
+
+navLinks.querySelectorAll("a").forEach(function(link){
+    link.addEventListener("click",function(){
+        setMenu(false);
+    });
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,297 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b05">
+<title>LENTE | Our Team</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html,body{
+    width:100%;
+    min-height:100%;
+    font-family:'Cormorant Garamond',serif;
+    background:#100b05;
+    color:#fff;
+}
+
+body{
+    overflow:hidden;
+}
+
+.team-page{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    min-height:100dvh;
+    overflow:hidden;
+
+    background:
+        linear-gradient(
+            rgba(0,0,0,.35),
+            rgba(0,0,0,.48)
+        ),
+        url('bg.png') center/cover no-repeat;
+}
+
+.navbar{
+    position:absolute;
+    top:3%;
+    left:4%;
+    width:92%;
+    z-index:50;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+
+.top-logo{
+    width:145px;
+    height:auto;
+    object-fit:contain;
+}
+
+.nav-links{
+    display:flex;
+    align-items:center;
+    gap:clamp(16px,2.2vw,30px);
+
+    padding:12px 25px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:40px;
+
+    background:rgba(0,0,0,.42);
+    backdrop-filter:blur(8px);
+}
+
+.nav-links a{
+    color:#fff;
+    text-decoration:none;
+    font-size:clamp(15px,1.7vw,19px);
+    white-space:nowrap;
+    transition:.3s;
+    padding-bottom:2px;
+    border-bottom:1px solid transparent;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+    color:#eebd37;
+    border-bottom-color:#eebd37;
+}
+
+.menu-toggle{
+    display:none;
+    background:rgba(0,0,0,.4);
+    border:1px solid rgba(238,189,55,.6);
+    border-radius:8px;
+    color:#f5c84d;
+    font-size:25px;
+    width:43px;
+    height:40px;
+    cursor:pointer;
+}
+
+.team-content{
+    position:relative;
+    width:100%;
+    min-height:100vh;
+    min-height:100dvh;
+
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:110px 20px 90px;
+}
+
+.team-title{
+    font-family:'Cinzel',serif;
+    font-size:clamp(28px,3vw,38px);
+    font-weight:700;
+    color:#f4bd34;
+    text-align:center;
+    line-height:1.2;
+    margin-top:0;
+}
+
+.view-events{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:5px;
+
+    padding:9px 17px;
+    min-width:135px;
+
+    border:1px solid rgba(238,189,55,.2);
+    border-radius:30px;
+
+    background:rgba(155,102,0,.65);
+    color:#fff;
+
+    font-family:'Cinzel',serif;
+    font-size:12px;
+    font-weight:700;
+    text-decoration:none;
+
+    transition:.3s ease;
+}
+
+.view-events:hover{
+    background:#b78012;
+    box-shadow:0 0 25px rgba(238,189,55,.3);
+    transform:translateY(-3px);
+}
+
+.view-events span{
+    font-size:17px;
+}
+
+@media(max-width:768px){
+
+    .navbar{
+        top:2%;
+        left:5%;
+        width:90%;
+    }
+
+    .top-logo{
+        width:115px;
+    }
+
+    .menu-toggle{
+        display:block;
+    }
+
+    .nav-links{
+        position:absolute;
+        top:55px;
+        right:0;
+
+        width:min(240px,85vw);
+        padding:22px 18px;
+
+        display:none;
+        flex-direction:column;
+        align-items:center;
+        gap:17px;
+
+        background:rgba(10,8,5,.97);
+        border:1px solid rgba(238,189,55,.4);
+        border-radius:15px;
+        backdrop-filter:blur(12px);
+    }
+
+    .nav-links.open{
+        display:flex;
+    }
+
+    .nav-links a{
+        font-size:18px;
+    }
+
+    .team-content{
+        padding:90px 15px 75px;
+    }
+
+    .team-title{
+        font-size:clamp(25px,7vw,34px);
+    }
+
+    .view-events{
+        font-size:11px;
+        padding:9px 15px;
+    }
+}
+
+@media(max-width:380px){
+
+    .top-logo{
+        width:100px;
+    }
+
+    .team-title{
+        font-size:25px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="team-page">
+
+    
+    <nav class="navbar">
+
+        <a href="home.html?fromNav=1" aria-label="Back to Home">
+            <img src="l2.png" alt="LENTE Logo" class="top-logo">
+        </a>
+
+        <div class="nav-links" id="navLinks">
+            <a href="home.html?fromNav=1">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="events.html">Featured Events</a>
+            <a href="archive.html">Video Archive</a>
+            <a href="team.html" class="active">Our Team</a>
+            <a href="contact.html">Contact</a>
+        </div>
+
+        <button class="menu-toggle"
+            id="menuToggle"
+            aria-label="Toggle navigation"
+            aria-expanded="false"
+            aria-controls="navLinks">☰</button>
+
+    </nav>
+
+    
+    <main class="team-content">
+
+        <h1 class="team-title">OUR TEAM</h1>
+
+        <a href="events.html" class="view-events">
+            VIEW ALL EVENTS <span>→</span>
+        </a>
+
+    </main>
+
+</div>
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const navLinks = document.getElementById("navLinks");
+
+function setMenu(open){
+    navLinks.classList.toggle("open",open);
+    menuToggle.setAttribute("aria-expanded",String(open));
+    menuToggle.innerHTML = open ? "✕" : "☰";
+}
+
+menuToggle.addEventListener("click",function(){
+    setMenu(!navLinks.classList.contains("open"));
+});
+
+navLinks.querySelectorAll("a").forEach(function(link){
+    link.addEventListener("click",function(){
+        setMenu(false);
+    });
+});
+</script>
+
+</body>
+</html>

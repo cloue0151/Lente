@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#100b05">
+<title>LENTE | About Us</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+html{overflow:hidden;
+height:100%}
+
+body{background:#100b05;
+    color:#fff;
+    font-family:'Cormorant Garamond',serif}
+
+.page{position:relative;width:100%;
+    height:100vh;
+    height:100dvh;
+    overflow:hidden;
+  background:linear-gradient(rgba(0,0,0,.38),rgba(0,0,0,.52)),url('bg.png') center/cover no-repeat}
+.page.dim{background:linear-gradient(rgba(0,0,0,.62),rgba(0,0,0,.74)),url('bg.png') center/cover no-repeat}
+
+#site{opacity:0;
+    transition:opacity 1s ease}
+#site.show{opacity:1}
+
+.navbar{position:fixed;
+    top:3%;left:4%;
+    width:92%;height:58px;z-index:50;display:flex;
+    align-items:center;
+    justify-content:space-between;
+    opacity:0;
+    transition:opacity 1s ease}
+
+.navbar.show{opacity:1}
+.top-logo{width:145px;
+    height:auto;object-fit:contain}
+.nav-links{display:flex;
+    align-items:center;
+    gap:clamp(16px,2.2vw,30px);
+    padding:12px 25px;
+    border:1px solid rgba(255,255,255,.12);
+    border-radius:40px;
+    background:rgba(0,0,0,.42);
+    backdrop-filter:blur(8px)}
+.nav-links a{color:#fff;
+    text-decoration:none;
+    font-size:clamp(15px,1.7vw,19px);
+    white-space:nowrap;transition:color .3s;
+    padding-bottom:2px;
+    border-bottom:1px solid transparent}
+
+.nav-links a:hover{color:#eebd37}
+
+.nav-links a.active{color:#eebd37;
+    border-bottom-color:#eebd37}
+.nav-links a:focus-visible,.explore-btn:focus-visible,.menu-toggle:focus-visible{outline:2px solid #eebd37;
+    outline-offset:4px}
+.menu-toggle{display:none;
+    background:rgba(0,0,0,.4);
+    border:1px solid rgba(238,189,55,.6);
+    border-radius:8px;
+    color:#f5c84d;
+    font-size:25px;
+    width:43px;
+    height:40px;
+    cursor:pointer}
+
+
+.hero{position:absolute;
+    top:50%;
+    left:50%;transform:translate(-50%,-46%);
+    width:90%;max-width:850px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-align:center}
+
+.school-name{font-family:'Cinzel',serif;font-size:clamp(12px,1.5vw,16px);
+letter-spacing:6px;color:#f4bd34;margin-bottom:12px}
+
+.hero h1{font-size:clamp(38px,5vw,54px);
+    font-weight:700;line-height:1.1}
+.hero h2{font-size:clamp(27px,3.7vw,35px);
+    font-weight:700;margin-top:10px;
+    line-height:1.15}
+.gold-line{width:135px;
+    height:2px;
+    background:linear-gradient(to right,transparent,#e8ae26,transparent);
+    margin:17px 0 10px}
+.tagline{font-size:clamp(18px,2.3vw,23px);
+    color:#eeb92e;font-style:italic;
+    margin-bottom:clamp(25px,5vw,50px)}
+.description{font-size:clamp(16px,2vw,21px);
+    line-height:1.4;
+    max-width:750px;
+    margin-bottom:15px}
+.explore-btn{display:inline-block;
+    width:250px;
+    max-width:85%;padding:10px 22px;
+    background:rgba(155,102,0,.65);
+    border:1px solid rgba(238,189,55,.25);
+    border-radius:40px;
+    color:#fff;
+    font-family:'Cinzel',serif;
+    font-size:16px;letter-spacing:4px;text-decoration:none;transition:.3s ease}
+.explore-btn:hover{background:#b78012;
+    box-shadow:0 0 25px rgba(238,189,55,.3);
+    transform:translateY(-3px)}
+.bottom-logo{position:absolute;
+    bottom:2%;left:1%;
+    width:205px;
+    max-width:23vw;
+    height:auto;
+    object-fit:contain}
+
+.section-title{font-family:'Cinzel',serif;
+font-size:clamp(26px,3.4vw,40px);
+font-weight:600;color:#f4bd34;
+letter-spacing:3px;line-height:1.2}
+.about-wrap{position:absolute;
+    inset:0;max-width:950px;
+    margin:0 auto;
+    padding:104px 5% 34px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    gap:clamp(14px,2.4vh,24px)}
+.about-heading{flex:none;
+    font-family:'Cinzel',serif;
+    font-size:clamp(18px,2.6vw,30px);
+    font-weight:600;
+    letter-spacing:1px;
+    line-height:1.25;
+    text-align:center;
+    color:#f4bd34}
+
+.about-description{width:100%;flex:0 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding:clamp(18px,3vh,28px) clamp(18px,3vw,34px);
+  background:rgba(0,0,0,.76);border:1px solid rgba(238,189,55,.2);border-radius:27px;
+  text-align:center;font-size:clamp(16px,1.4vw,19px)
+  ;font-weight:500;
+  line-height:1.45;
+  color:#f6f0e4;
+  scrollbar-width:thin;scrollbar-color:#b78012 transparent}
+.about-description:focus-visible{outline:2px solid #eebd37;
+    outline-offset:3px}
+.about-description p{margin-bottom:12px}
+.about-description p:last-child{margin-bottom:0}
+.about-wrap .explore-btn{flex:none;text-align:center;
+    line-height:1.6}
+.about-logo{position:absolute;
+    bottom:2%;left:1%;
+    width:clamp(140px,15vw,205px);
+    height:auto;object-fit:contain}
+
+
+.placeholder{position:absolute;
+    inset:0;display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    gap:10px;
+    padding:0 6%}
+.placeholder p{font-size:clamp(17px,2vw,21px);font-style:italic;color:#d9cfbd}
+
+@media (max-width:768px){
+  .navbar{top:2%;height:50px}
+  .top-logo{width:115px}
+  .menu-toggle{display:block}
+  .nav-links{position:absolute;
+    top:55px;right:0;
+    width:min(240px,85vw);
+    padding:22px 18px;
+    display:none;
+    flex-direction:column;
+    align-items:center;
+    gap:17px;
+    background:rgba(10,8,5,.96);border:1px solid rgba(238,189,55,.4);border-radius:15px;backdrop-filter:blur(12px)}
+  .nav-links.open{display:flex}
+  .nav-links a{font-size:18px}
+  .hero{width:92%;top:48%;
+    transform:translate(-50%,-50%)}
+  .school-name{letter-spacing:4px;
+    font-size:clamp(10px,2.8vw,14px)}
+  .hero h1{font-size:clamp(35px,9vw,48px)}
+  .hero h2{font-size:clamp(23px,6.5vw,32px)}
+  .gold-line{margin:12px 0 8px}
+  .tagline{margin-bottom:22px;font-size:clamp(17px,4.5vw,21px)}
+  .description{font-size:clamp(15px,4vw,18px);margin-bottom:20px}
+  .explore-btn{font-size:13px;width:225px;padding:12px;letter-spacing:3px}
+  .bottom-logo{width:125px;max-width:30vw;bottom:1.5%;left:2%}
+
+
+  .about-wrap{padding:84px 5% 22px;gap:12px}
+  .about-heading{font-size:clamp(17px,5vw,23px)}
+  .about-description{padding:16px 16px;border-radius:18px;font-size:16px;line-height:1.4}
+  .about-description p{margin-bottom:10px}
+  .about-wrap .explore-btn{font-size:13px;width:225px;padding:11px 12px;letter-spacing:3px}
+}
+@media (max-width:1100px){.about-logo{display:none}}
+@media (max-width:380px){
+  .top-logo{width:100px}
+  .hero{width:94%}
+  .hero h1{font-size:34px}
+  .hero h2{font-size:23px}
+  .tagline{margin-bottom:15px}
+  .description{font-size:14px;margin-bottom:14px}
+  .bottom-logo{width:105px}
+}
+@media (max-height:600px) and (min-width:769px){
+  .hero{transform:translate(-50%,-45%) scale(.83)}
+  .bottom-logo{width:145px}
+  .about-wrap{padding-top:90px;padding-bottom:20px}
+}
+@media (max-height:650px) and (max-width:768px){
+  .hero{transform:translate(-50%,-48%) scale(.85)}
+  .bottom-logo{width:85px}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<nav class="navbar" id="navbar">
+  <a href="home.html?fromNav=1" aria-label="Back to home"><img src="l2.png" alt="LENTE Logo" class="top-logo"></a>
+  <div class="nav-links" id="navLinks">
+    <a href="home.html?fromNav=1">Home</a>
+    <a href="about.html" class="active">About Us</a>
+    <a href="events.html">Featured Events</a>
+    <a href="archive.html">Video Archive</a>
+    <a href="team.html">Our Team</a>
+    <a href="contact.html">Contact</a>
+  </div>
+  <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navLinks">☰</button>
+</nav>
+<main id="site">
+<section class="page dim" id="about">
+    <div class="about-wrap">
+
+      <h2 class="about-heading">MORE THAN JUST A TEAM BEHIND THE CAMERA.</h2>
+
+      <div class="about-description" tabindex="0" aria-label="About LENTE">
+        <p>We are LENTE, the official Senior High media team of STI College Lipa, dedicated to capturing meaningful moments, telling inspiring stories, and preserving the memories of our school community through photography, videography, and creative storytelling.</p>
+
+        <p>More than simply documenting events, we strive to showcase the experiences, talents, achievements, and stories of the people who make our school community unique. From exciting school celebrations and memorable activities to simple everyday moments, we believe that every experience has a story worth sharing and every memory deserves to be remembered.</p>
+
+        <p>Behind every photograph and video is a team of passionate and creative individuals who work together to capture moments from different perspectives. Through dedication, collaboration, and a shared love for media, we aim to create meaningful content that connects people, celebrates creativity, and reflects the spirit of STI College Lipa.</p>
+
+        <p>LENTE is not just about what we see through the lens; it is about the stories we tell, the memories we preserve, and the connections we create along the way.</p>
+
+        <p>Every frame has a purpose, every story has meaning, and every moment is worth capturing.</p>
+      </div>
+
+      <a href="team.html" class="explore-btn">LEARN MORE<br>ABOUT US →</a>
+
+    </div>
+    <img src="l2.png" alt="" class="about-logo">
+  </section>
+</main>
+
+<script>
+  const site = document.getElementById("site");
+  const navbar = document.getElementById("navbar");
+  const menuToggle = document.getElementById("menuToggle");
+  const navLinks = document.getElementById("navLinks");
+
+  window.addEventListener("load", function () {
+    site.classList.add("show");
+    navbar.classList.add("show");
+  });
+
+  function setMenu(open) {
+    navLinks.classList.toggle("open", open);
+    menuToggle.setAttribute("aria-expanded", String(open));
+    menuToggle.innerHTML = open ? "✕" : "☰";
+  }
+
+  menuToggle.addEventListener("click", function () {
+    setMenu(!navLinks.classList.contains("open"));
+  });
+
+  navLinks.querySelectorAll("a").forEach(function (link) {
+    link.addEventListener("click", function () {
+      setMenu(false);
+    });
+  });
+</script>
+
+</body>
+</html>
+
